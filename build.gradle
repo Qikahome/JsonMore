@@ -126,7 +126,7 @@ dependencies {
 
     // QikaLib - 原料/配方/条件/模型注入共享库（jarjar 嵌入）
     implementation "qikahome:qikalib-1.21.1-neoforge:${qikalib_version}"
-    jarJar("qikahome:qikalib-1.21.1-neoforge:[0.1.0,0.2.0)")
+    jarJar("qikahome:qikalib-1.21.1-neoforge:${qikalib_version}")
 
     // AutoSizedGUI - 自动布局GUI（jarjar 嵌入）
     implementation "qikahome:AutoSizedGUI-1.21.1:${autosizedgui_version}"
