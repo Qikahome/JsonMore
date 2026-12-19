@@ -60,10 +60,19 @@ if (secretFile.exists()) {
 }
 
 repositories {
+    // MDG 会抢先注入 maven.neoforged.net，它连不上时会让后面的仓库全部被拒绝，先清空
+    clear()
     // 本地 Maven（QikaLib 开发期发布到 mavenLocal）
     mavenLocal()
 
     maven { url = 'https://maven.aliyun.com/repository/public' }
+    mavenCentral()
+    maven {
+        // Minecraft 运行库（text2speech 等 Mojang 专属）
+        url = 'https://libraries.minecraft.net/'
+    }
+    maven { url = 'https://neoforged.forgecdn.net/releases' }
+    maven { url = 'https://neoforged.forgecdn.net/mojang-meta' }
 
     // QikaLib - GitHub Packages
     maven {
